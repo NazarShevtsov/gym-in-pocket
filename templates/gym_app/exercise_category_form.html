@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load crispy_forms_filters %}
+
+{% block content %}
+	<h1>Create new exercise category</h1>
+
+  <form method="post" action="">
+    {% csrf_token %}
+    {{ form|crispy }}
+    <input type="submit" value="Create" class="btn btn-primary">
+    <a href="{% url "gym-app:exercise-category-list" %}" style="text-decoration: none" class="btn btn-secondary">
+      Cancel
+    </a>
+  </form>
+{% endblock %}

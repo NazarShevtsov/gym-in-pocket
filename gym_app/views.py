@@ -2,6 +2,7 @@ from http.client import HTTPResponse
 
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import render
+from django.urls import reverse_lazy
 from django.views import generic
 
 from gym_app.models import Exercise, ExerciseCategory
@@ -11,6 +12,13 @@ from gym_app.forms import ExerciseForm
 # Create your views here.
 def index(request) -> HTTPResponse:
     pass
+
+
+class ExerciseCategoryCreateView(LoginRequiredMixin, generic.CreateView):
+    model = ExerciseCategory
+    fields = "__all__"
+    template_name = "gym_app/exercise_category_form.html"
+    success_url = reverse_lazy("gym-app:exercise-category-list")
 
 
 class ExerciseCategoryListView(LoginRequiredMixin, generic.ListView):
