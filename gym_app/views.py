@@ -4,13 +4,18 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import render
 from django.views import generic
 
-from gym_app.models import Exercise
+from gym_app.models import Exercise, ExerciseCategory
 from gym_app.forms import ExerciseForm
 
 
 # Create your views here.
 def index(request) -> HTTPResponse:
     pass
+
+
+class ExerciseCategoryListView(LoginRequiredMixin, generic.ListView):
+    model = ExerciseCategory
+    template_name = "gym_app/exercise_category_list.html"
 
 
 class ExerciseCreateView(LoginRequiredMixin, generic.CreateView):

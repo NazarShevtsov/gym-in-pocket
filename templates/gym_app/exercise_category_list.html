@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+	<h1>Exercise categories</h1>
+
+  <ul>
+    {% for category in exercisecategory_list %}
+    	<li>{{ category.name }}</li>
+    {% endfor %}
+
+  </ul>
+{% endblock %}
