@@ -32,6 +32,7 @@ class Exercise(models.Model):
 
 class TrainingPlan(models.Model):
     name = models.CharField(max_length=100)
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, related_name="training_plans")
 
     def __str__(self) -> str:
         return self.name
