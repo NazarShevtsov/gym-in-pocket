@@ -1,4 +1,8 @@
 from django.db import models
+from django.utils import timezone
+
+from user.models import User
+
 
 class ExerciseCategory(models.Model):
     name = models.CharField(max_length=100)
@@ -57,3 +61,11 @@ class TrainingExercise(models.Model):
         on_delete=models.CASCADE,
         related_name="training_exercises"
     )
+
+
+class TrainingSession(models.Model):
+    started_at = models.DateTimeField(default=timezone.now)
+    finished_at = models.DateTimeField(null=True, blank=True)
+    status = models.CharField(max_length=50)
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="training_sessions")
+    training = models.ForeignKey(Training, on_delete=models.CASCADE, related_name="training_sessions")
