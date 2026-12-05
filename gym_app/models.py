@@ -1,5 +1,9 @@
+import os.path
+import uuid
+
 from django.db import models
 from django.utils import timezone
+from django.utils.text import slugify
 
 from user.models import User
 
@@ -16,9 +20,17 @@ class ExerciseCategory(models.Model):
         return self.name
 
 
+def exercise_image_path(instance, filename):
+    _, extension = os.path.splitext(filename)
+    return os.path.join(
+        "uploads/images/",
+        f"{slugify(instance.name)}-{uuid.uuid4()}{extension}"
+    )
+
+
 class Exercise(models.Model):
     name = models.CharField(max_length=255, unique=True)
-    image = models.ImageField(null=True, blank=True)
+    image = models.ImageField(null=True, blank=True, upload_to=exercise_image_path)
     description = models.TextField(blank=True)
     exercise_category = models.ForeignKey(
         ExerciseCategory,
