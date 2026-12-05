@@ -1,6 +1,7 @@
 from django.contrib import admin
 
-from gym_app.models import Exercise, ExerciseCategory, TrainingPlan, Training, TrainingExercise, TrainingSession
+from gym_app.models import Exercise, ExerciseCategory, TrainingPlan, Training, TrainingExercise, TrainingSession, \
+    ExerciseLog, ExerciseSet, TrainingSchedule
 
 
 # Register your models here.
@@ -13,6 +14,17 @@ class ExerciseAdmin(admin.ModelAdmin):
 @admin.register(ExerciseCategory)
 class ExerciseCategoryAdmin(admin.ModelAdmin):
     list_display = ("name",)
+
+
+@admin.register(ExerciseLog)
+class ExerciseLogAdmin(admin.ModelAdmin):
+    list_display = ("exercise",)
+
+
+@admin.register(ExerciseSet)
+class ExerciseSetAdmin(admin.ModelAdmin):
+    list_display = ("set_number", "weight", "rep",)
+
 
 @admin.register(TrainingPlan)
 class TrainingPlanAdmin(admin.ModelAdmin):
@@ -33,5 +45,11 @@ class TrainingExerciseAdmin(admin.ModelAdmin):
 @admin.register(TrainingSession)
 class TrainingSessionAdmin(admin.ModelAdmin):
     list_display = ("user", "training", "started_at", "finished_at",)
-    list_filter = ("user", "started_at")
+    list_filter = ("user", "started_at",)
+
+
+@admin.register(TrainingSchedule)
+class TrainingScheduleAdmin(admin.ModelAdmin):
+    list_display = ("user", "training", "schedule_date",)
+    list_filter = ("user", "schedule_date",)
 

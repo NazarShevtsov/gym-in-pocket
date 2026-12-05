@@ -126,6 +126,9 @@ class TrainingSchedule(models.Model):
             )
         ]
 
+    def __str__(self) -> str:
+        return f"{self.training.name} - {self.schedule_date}"
+
 
 class TrainingSession(models.Model):
 
@@ -182,7 +185,7 @@ class ExerciseLog(models.Model):
 class ExerciseSet(models.Model):
     set_number = models.PositiveSmallIntegerField()
     weight = models.DecimalField(max_digits=5, decimal_places=2, default=0)
-    reps = models.PositiveSmallIntegerField()
+    rep = models.PositiveSmallIntegerField()
     completed = models.BooleanField(default=False)
     exercise_log = models.ForeignKey(
         ExerciseLog,
