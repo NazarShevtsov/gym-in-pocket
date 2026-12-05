@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+	<h1>Index of our app</h1>
+
+  <ul class="header-nav">
+    {% if user.is_authenticated %}
+    	<li>User: <a href="{{ user.get_absolute_url }}">{{ user.get_username }}</a></li>
+      <li>
+        <form method="post" action="{% url "logout" %}">
+          {% csrf_token %}
+          <button type="submit">Logout</button>
+        </form>
+      </li>
+    {% else %}
+      <li><a href="{% url "login" %}">Login</a></li>
+    {% endif %}
+  </ul>
+
+{% endblock %}
