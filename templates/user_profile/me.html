@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>This is my profile (<a href="{% url "user:user-profile-update" %}">Edit</a>)</h1>
+
+  <img src="{{ profile.profile_image.url }}" alt="Profile image">
+  <p>Username: {{ profile.user.username }}</p>
+  <p>First name: {{ profile.user.first_name }}</p>
+  <p>Last name: {{ profile.user.last_name }}</p>
+  <p>Birthday: {{ profile.birth_date }}</p>
+  <p>Email: {{ profile.user.email }}</p>
+  <p>Height: {{ profile.height }} cm</p>
+  <p>Weight: {{ profile.weight }} kg</p>
+
+{% endblock %}
