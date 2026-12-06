@@ -12,7 +12,6 @@ from gym_app.forms import ExerciseForm
 
 
 # Create your views here.
-@login_required
 def index(request) -> HTTPResponse:
     context = {}
     return render(request, "gym_app/index.html", context=context)
