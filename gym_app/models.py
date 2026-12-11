@@ -32,9 +32,8 @@ class Exercise(models.Model):
     name = models.CharField(max_length=255, unique=True)
     image = models.ImageField(null=True, blank=True, upload_to=exercise_image_path)
     description = models.TextField(blank=True)
-    exercise_category = models.ForeignKey(
+    exercise_category = models.ManyToManyField(
         ExerciseCategory,
-        on_delete=models.CASCADE,
         related_name="exercises"
     )
 

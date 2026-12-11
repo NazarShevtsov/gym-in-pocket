@@ -32,6 +32,7 @@ class ExerciseCategoryListView(LoginRequiredMixin, generic.ListView):
 class ExerciseCreateView(LoginRequiredMixin, generic.CreateView):
     model = Exercise
     form_class = ExerciseForm
+    success_url = reverse_lazy("gym-app:exercise-list")
 
 
 class ExerciseListView(LoginRequiredMixin, generic.ListView):

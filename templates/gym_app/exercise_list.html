@@ -1,11 +1,15 @@
 {% extends 'base.html' %}
 
 {% block content %}
-	<h1>Exercise list</h1>
+	<h1>Exercise list <a href="{% url "gym-app:exercise-create" %}" style="text-decoration: none">(+)</a></h1>
 
   <ul>
     {% for exercise in exercise_list %}
-      <li>{{ exercise.name }}: {{ exercise.exercise_category.name }}</li>
+      <li>{{ exercise.name }}:
+        {% for category in exercise.exercise_category.all %}
+        	{{ category.name }} {% if not forloop.last %}, {% endif %}
+        {% endfor %}
+      </li>
     {% endfor %}
   </ul>
 {% endblock %}
