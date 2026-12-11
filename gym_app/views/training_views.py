@@ -9,6 +9,7 @@ class TrainingPlanCreateView(LoginRequiredMixin, generic.CreateView):
     model = TrainingPlan
     fields = ("name", "description")
     success_url = reverse_lazy("gym-app:training-plan-list")
+    template_name = "gym_app/training/trainingplan_form.html"
 
     def form_valid(self, form):
         form.instance.user =self.request.user
@@ -17,3 +18,4 @@ class TrainingPlanCreateView(LoginRequiredMixin, generic.CreateView):
 
 class TrainingPlanListView(generic.ListView):
     model = TrainingPlan
+    template_name = "gym_app/training/trainingplan_list.html"

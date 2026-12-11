@@ -8,31 +8,34 @@ from gym_app.forms import ExerciseForm
 class ExerciseCategoryCreateView(LoginRequiredMixin, generic.CreateView):
     model = ExerciseCategory
     fields = "__all__"
-    template_name = "gym_app/exercise_category_form.html"
+    template_name = "gym_app/exercises/exercise_category_form.html"
     success_url = reverse_lazy("gym-app:exercise-category-list")
 
 
 class ExerciseCategoryListView(LoginRequiredMixin, generic.ListView):
     model = ExerciseCategory
-    template_name = "gym_app/exercise_category_list.html"
+    template_name = "gym_app/exercises/exercise_category_list.html"
 
 
 class ExerciseCreateView(LoginRequiredMixin, generic.CreateView):
     model = Exercise
     form_class = ExerciseForm
     success_url = reverse_lazy("gym-app:exercise-list")
+    template_name = "gym_app/exercises/exercise_form.html"
 
 
 class ExerciseListView(LoginRequiredMixin, generic.ListView):
     model = Exercise
+    template_name = "gym_app/exercises/exercise_list.html"
 
 
 class ExerciseUpdateView(LoginRequiredMixin, generic.UpdateView):
     model = Exercise
     form_class = ExerciseForm
     success_url = reverse_lazy("gym-app:exercise-list")
+    template_name = "gym_app/exercises/exercise_form.html"
 
 
 class ExerciseDetailView(LoginRequiredMixin, generic.DetailView):
     model = Exercise
-    template_name = "gym_app/exercise_detail.html"
+    template_name = "gym_app/exercises/exercise_detail.html"
