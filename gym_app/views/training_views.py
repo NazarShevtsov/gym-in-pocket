@@ -16,6 +16,18 @@ class TrainingPlanCreateView(LoginRequiredMixin, generic.CreateView):
         return super().form_valid(form)
 
 
-class TrainingPlanListView(generic.ListView):
+class TrainingPlanListView(LoginRequiredMixin, generic.ListView):
     model = TrainingPlan
     template_name = "gym_app/training/trainingplan_list.html"
+
+
+class TrainingPlanUpdateView(LoginRequiredMixin, generic.UpdateView):
+    model = TrainingPlan
+    fields = ("name", "description")
+    success_url = reverse_lazy("gym-app:training-plan-list")
+    template_name = "gym_app/training/trainingplan_form.html"
+
+
+class TrainingPlanDetailView(LoginRequiredMixin, generic.DetailView):
+    model = TrainingPlan
+    template_name = "gym_app/training/trainingplan_detail.html"

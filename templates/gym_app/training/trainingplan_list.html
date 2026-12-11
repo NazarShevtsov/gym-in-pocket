@@ -5,7 +5,12 @@
 
   <ul>
     {% for plan in trainingplan_list %}
-    	<li>{{ plan.name }} - created by {{ plan.user }}</li>
+    	<li>
+        <a href="{% url "gym-app:training-plan-detail" pk=plan.id%}" style="text-decoration: none">
+          {{ plan.name }}
+        </a> - created by {{ plan.user }}
+        <a href="{% url "gym-app:training-plan-update" pk=plan.id%}">Update</a>
+      </li>
     {% endfor %}
   </ul>
 {% endblock %}
