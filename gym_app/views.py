@@ -44,7 +44,7 @@ class ExerciseUpdateView(LoginRequiredMixin, generic.UpdateView):
     form_class = ExerciseForm
     success_url = reverse_lazy("gym-app:exercise-list")
 
-    def form_invalid(self, form):
-        print("FORM INVALID")
-        print(form.errors)
-        return super().form_invalid(form)
+
+class ExerciseDetailView(LoginRequiredMixin, generic.DetailView):
+    model = Exercise
+    template_name = "gym_app/exercise_detail.html"

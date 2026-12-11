@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+	<h1>{{ exercise.name }}</h1>
+
+  <div>
+    <h3>Image</h3>
+    {% if exercise.image %}
+      <div>
+        <img src="{{ exercise.image.url }}" alt="{{ exercise.name }} photo" width="300">
+      </div>
+    {% else %}
+      <div>
+        <img src="{% static "img/no-image.jpg"%}" alt="No image" width="300">
+      </div>
+    {% endif %}
+
+    <h3>Description</h3>
+    <p>{{ exercise.description }}</p>
+
+    <h3>Categories</h3>
+    <ul>
+      {% for category in exercise.exercise_category.all %}
+        <li>{{ category.name }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div>
+    <button type="button" onclick="history.back()" class="btn btn-secondary">
+      Back
+    </button>
+  </div>
+{% endblock %}

@@ -5,7 +5,7 @@ from gym_app.views import (
     ExerciseListView,
     ExerciseCreateView,
     ExerciseCategoryListView,
-    ExerciseCategoryCreateView, ExerciseUpdateView
+    ExerciseCategoryCreateView, ExerciseUpdateView, ExerciseDetailView
 )
 
 urlpatterns = [
@@ -14,7 +14,8 @@ urlpatterns = [
     path("exercise-category/", ExerciseCategoryListView.as_view(), name="exercise-category-list"),
     path("exercise-list/", ExerciseListView.as_view(), name="exercise-list"),
     path("exercise-list/create/", ExerciseCreateView.as_view(), name="exercise-create"),
-    path("exercise-list/<int:pk>/update/", ExerciseUpdateView.as_view(), name="exercise-update")
+    path("exercise-list/<int:pk>/update/", ExerciseUpdateView.as_view(), name="exercise-update"),
+    path("exercise-list/<int:pk>/detail/", ExerciseDetailView.as_view(), name="exercise-detail")
 ]
 
 app_name = "gym_app"

@@ -5,7 +5,10 @@
 
   <ul>
     {% for exercise in exercise_list %}
-      <li>{{ exercise.name }}:
+      <li>
+        <a href="{% url "gym-app:exercise-detail" pk=exercise.id%}" style="text-decoration: none">
+          {{ exercise.name }}
+        </a>:
         {% for category in exercise.exercise_category.all %}
         	{{ category.name }}{% if not forloop.last %}, {% endif %}
         {% endfor %}

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 {% load crispy_forms_filters %}
 
 {% block content %}
@@ -21,7 +22,7 @@
                alt="{{ object.name }}"
                width="200">
         {% else %}
-          <p>No image</p>
+          <img src="{% static "img/no-image.jpg" %}" alt="No image" width="200">
         {% endif %}
 
         <div>
@@ -35,6 +36,5 @@
     <a href="{% url "gym-app:exercise-list" %}" style="text-decoration: none" class="btn btn-secondary">
       Cancel
     </a>
-    {{ form.errors }}
   </form>
 {% endblock %}
