@@ -3,7 +3,7 @@ from django.urls import path
 from gym_app import views
 
 urlpatterns = [
-    path("", views.index_view, name="index"),
+    path("", views.index, name="index"),
     path("exercise-category/create/", views.ExerciseCategoryCreateView.as_view(), name="exercise-category-create"),
     path("exercise-category/", views.ExerciseCategoryListView.as_view(), name="exercise-category-list"),
     path("exercise-list/", views.ExerciseListView.as_view(), name="exercise-list"),
