@@ -1,7 +1,19 @@
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.urls import reverse_lazy
 from django.views import generic
 
-from gym_app.models import TrainingExercise
+from gym_app.models import TrainingExercise, TrainingPlan
 
 
-class TrainingExerciseListView(generic.ListView):
-    model = TrainingExercise
+class TrainingPlanCreateView(LoginRequiredMixin, generic.CreateView):
+    model = TrainingPlan
+    fields = ("name", "description")
+    success_url = reverse_lazy("gym-app:training-plan-list")
+
+    def form_valid(self, form):
+        form.instance.user =self.request.user
+        return super().form_valid(form)
+
+
+class TrainingPlanListView(generic.ListView):
+    model = TrainingPlan

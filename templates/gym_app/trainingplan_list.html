@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+	<h1>Training Plans</h1>
+
+  <ul>
+    {% for plan in trainingplan_list %}
+    	<li>{{ plan.name }} - created by {{ plan.user }}</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
