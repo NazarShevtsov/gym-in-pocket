@@ -31,3 +31,9 @@ class TrainingPlanUpdateView(LoginRequiredMixin, generic.UpdateView):
 class TrainingPlanDetailView(LoginRequiredMixin, generic.DetailView):
     model = TrainingPlan
     template_name = "gym_app/training/trainingplan_detail.html"
+
+
+class TrainingPlanDeleteView(LoginRequiredMixin, generic.DeleteView):
+    model = TrainingPlan
+    template_name = "gym_app/training/trainingplan_delete.html"
+    success_url = reverse_lazy("gym-app:training-plan-list")
