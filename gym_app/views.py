@@ -37,3 +37,14 @@ class ExerciseCreateView(LoginRequiredMixin, generic.CreateView):
 
 class ExerciseListView(LoginRequiredMixin, generic.ListView):
     model = Exercise
+
+
+class ExerciseUpdateView(LoginRequiredMixin, generic.UpdateView):
+    model = Exercise
+    form_class = ExerciseForm
+    success_url = reverse_lazy("gym-app:exercise-list")
+
+    def form_invalid(self, form):
+        print("FORM INVALID")
+        print(form.errors)
+        return super().form_invalid(form)

@@ -7,8 +7,9 @@
     {% for exercise in exercise_list %}
       <li>{{ exercise.name }}:
         {% for category in exercise.exercise_category.all %}
-        	{{ category.name }} {% if not forloop.last %}, {% endif %}
+        	{{ category.name }}{% if not forloop.last %}, {% endif %}
         {% endfor %}
+        <a href="{% url "gym-app:exercise-update" pk=exercise.id %}">Update</a>
       </li>
     {% endfor %}
   </ul>

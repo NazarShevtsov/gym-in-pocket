@@ -2,14 +2,39 @@
 {% load crispy_forms_filters %}
 
 {% block content %}
-	<h1>Create new exercise</h1>
+	<h1>{{ object|yesno:"Update,Create new" }} exercise</h1>
 
-  <form method="post">
+  <form method="post" enctype="multipart/form-data">
     {% csrf_token %}
-    {{ form|crispy }}
-    <input type="submit" value="Create" class="btn btn-primary">
+
+    {{ form.name|as_crispy_field }}
+    {{ form.description|as_crispy_field }}
+    {{ form.exercise_category|as_crispy_field }}
+
+    <div class="mb-3">
+      <label class="form-label">Exercise Image</label>
+
+      <div class="d-flex align-items-center gap-3">
+        {% if object.image %}
+          <p>Current image:</p>
+          <img src="{{ object.image.url }}"
+               alt="{{ object.name }}"
+               width="200">
+        {% else %}
+          <p>No image</p>
+        {% endif %}
+
+        <div>
+          {{ form.image }}
+        </div>
+
+      </div>
+    </div>
+
+    <input type="submit" value="Submit" class="btn btn-primary">
     <a href="{% url "gym-app:exercise-list" %}" style="text-decoration: none" class="btn btn-secondary">
       Cancel
     </a>
+    {{ form.errors }}
   </form>
 {% endblock %}
