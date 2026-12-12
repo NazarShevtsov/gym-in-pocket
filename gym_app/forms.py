@@ -1,6 +1,8 @@
 from django import forms
+from django.forms.fields import MultipleChoiceField
+from django.forms.widgets import CheckboxSelectMultiple
 
-from gym_app.models import Exercise, ExerciseCategory
+from gym_app.models import Exercise, ExerciseCategory, TrainingPlan, Training
 
 
 class ExerciseForm(forms.ModelForm):
@@ -13,3 +15,13 @@ class ExerciseForm(forms.ModelForm):
             "image": forms.FileInput(),
             "exercise_category": forms.CheckboxSelectMultiple(),
         }
+
+
+class TrainingPlanForm(forms.ModelForm):
+    training = forms.ModelMultipleChoiceField(
+        queryset=Training.objects.all(),
+        widget=CheckboxSelectMultiple()
+    )
+    class Meta:
+        model = TrainingPlan
+        fields = ("name", "description", "training")

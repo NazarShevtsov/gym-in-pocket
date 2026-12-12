@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block content %}
-	<h1>Exercise categories</h1>
+	<h1>Exercise categories <a href="{% url "gym-app:exercise-category-create" %}" style="text-decoration: none">(+)</a></h1>
 
   <ul>
     {% for category in exercisecategory_list %}

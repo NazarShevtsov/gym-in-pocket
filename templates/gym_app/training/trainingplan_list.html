@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block content %}
-	<h1>Training Plans</h1>
+	<h1>Training Plans <a href="{% url "gym-app:training-plan-create" %}" style="text-decoration: none">(+)</a></h1>
 
   <ul>
     {% for plan in trainingplan_list %}

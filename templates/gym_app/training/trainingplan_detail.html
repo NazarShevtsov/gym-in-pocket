@@ -10,6 +10,13 @@
   <h3>Description</h3>
   <p>{{ trainingplan.description }}</p>
 
+  <h3>Trainings</h3>
+  <ul>
+    {% for training in trainingplan.trainings.all %}
+      <li>{{ training.name }}</li>
+    {% endfor %}
+  </ul>
+
   <p>created by {{ trainingplan.user }}</p>
 
   <button type="button" onclick="history.back()" class="btn btn-secondary">
