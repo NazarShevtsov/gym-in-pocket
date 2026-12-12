@@ -62,3 +62,8 @@ class TrainingExerciseCreateView(LoginRequiredMixin, generic.CreateView):
 class TrainingExerciseListView(LoginRequiredMixin, generic.ListView):
     model = TrainingExercise
     template_name = "gym_app/training/training_exercise_list.html"
+
+
+class TrainingExerciseDetailView(LoginRequiredMixin, generic.DetailView):
+    model = TrainingExercise
+    template_name = "gym_app/training/training_exercise_detail.html"
