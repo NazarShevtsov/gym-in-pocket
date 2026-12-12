@@ -3,7 +3,7 @@ from django.urls import reverse_lazy
 from django.views import generic
 
 from gym_app.forms import TrainingPlanForm
-from gym_app.models import TrainingExercise, TrainingPlan
+from gym_app.models import TrainingExercise, TrainingPlan, Training
 
 
 class TrainingPlanCreateView(LoginRequiredMixin, generic.CreateView):
@@ -38,3 +38,8 @@ class TrainingPlanDeleteView(LoginRequiredMixin, generic.DeleteView):
     model = TrainingPlan
     template_name = "gym_app/training/trainingplan_delete.html"
     success_url = reverse_lazy("gym-app:training-plan-list")
+
+
+class TrainingListView(LoginRequiredMixin, generic.ListView):
+    model = Training
+    template_name = "gym_app/training/training_list.html"
