@@ -52,6 +52,11 @@ class TrainingListView(LoginRequiredMixin, generic.ListView):
     template_name = "gym_app/training/training_list.html"
 
 
+class TrainingDetailView(LoginRequiredMixin, generic.DetailView):
+    model = Training
+    template_name = "gym_app/training/training_detail.html"
+
+
 class TrainingExerciseCreateView(LoginRequiredMixin, generic.CreateView):
     model = TrainingExercise
     fields = "__all__"

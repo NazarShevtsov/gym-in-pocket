@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+	<h1>{{ training.name }} details</h1>
+
+  <h3>
+    Added to
+    {% for plan in training.training_plans.all %}
+    	{{ plan.name }}{% if not forloop.last %},{% endif %}
+    {% endfor %}
+  </h3>
+  <h3>Info about every exercise in this training</h3>
+  {% for t_exercise in training.training_exercises.all %}
+  	<h5>Name: {{ t_exercise.exercise.name }}</h5>
+    <p>
+      Category:
+      {% for category in t_exercise.exercise.exercise_category.all %}
+        {{ category.name }}{% if not forloop.last %}, {% endif %}
+      {% endfor %}
+    </p>
+    <ul>
+      <li>Order: {{ t_exercise.order }}</li>
+      <li>Target weight:
+        {{ t_exercise.target_weight }} kg{% if not t_exercise.target_weight %}no goal set{% endif %}
+      </li>
+      <li>Target sets: {{ t_exercise.target_sets }}</li>
+      <li>Target of repetitions: {{ t_exercise.target_reps }}</li>
+      <li>Time to rest between sets: {{ t_exercise.rest_seconds }} second{{ t_exercise.rest_seconds|pluralize }}</li>
+    </ul>
+  {% empty %}
+    <p>No exercise in this training yet</p>
+  {% endfor %}
+  <button type="button" onclick="history.back()" class="btn btn-secondary">Back</button>
+{% endblock %}
