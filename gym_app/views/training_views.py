@@ -10,7 +10,7 @@ class TrainingPlanCreateView(LoginRequiredMixin, generic.CreateView):
     model = TrainingPlan
     form_class = TrainingPlanForm
     success_url = reverse_lazy("gym-app:training-plan-list")
-    template_name = "gym_app/training/trainingplan_form.html"
+    template_name = "gym_app/training/training_plan_form.html"
 
     def form_valid(self, form):
         form.instance.user =self.request.user
@@ -19,34 +19,46 @@ class TrainingPlanCreateView(LoginRequiredMixin, generic.CreateView):
 
 class TrainingPlanListView(LoginRequiredMixin, generic.ListView):
     model = TrainingPlan
-    template_name = "gym_app/training/trainingplan_list.html"
+    template_name = "gym_app/training/training_plan_list.html"
 
 
 class TrainingPlanUpdateView(LoginRequiredMixin, generic.UpdateView):
     model = TrainingPlan
     form_class = TrainingPlanForm
     success_url = reverse_lazy("gym-app:training-plan-list")
-    template_name = "gym_app/training/trainingplan_form.html"
+    template_name = "gym_app/training/training_plan_form.html"
 
 
 class TrainingPlanDetailView(LoginRequiredMixin, generic.DetailView):
     model = TrainingPlan
-    template_name = "gym_app/training/trainingplan_detail.html"
+    template_name = "gym_app/training/training_plan_detail.html"
 
 
 class TrainingPlanDeleteView(LoginRequiredMixin, generic.DeleteView):
     model = TrainingPlan
-    template_name = "gym_app/training/trainingplan_delete.html"
+    template_name = "gym_app/training/training_plan_delete.html"
     success_url = reverse_lazy("gym-app:training-plan-list")
 
 
 class TrainingCreateView(LoginRequiredMixin, generic.CreateView):
     model = Training
     fields = ("name",)
-    success_url = reverse_lazy("gym-app:trainings-list")
+    success_url = reverse_lazy("gym-app:training-list")
     template_name = "gym_app/training/training_form.html"
 
 
 class TrainingListView(LoginRequiredMixin, generic.ListView):
     model = Training
     template_name = "gym_app/training/training_list.html"
+
+
+class TrainingExerciseCreateView(LoginRequiredMixin, generic.CreateView):
+    model = TrainingExercise
+    fields = "__all__"
+    success_url = reverse_lazy("gym-app:training-exercise-list")
+    template_name = "gym_app/training/training_exercise_form.html"
+
+
+class TrainingExerciseListView(LoginRequiredMixin, generic.ListView):
+    model = TrainingExercise
+    template_name = "gym_app/training/training_exercise_list.html"
