@@ -1,7 +1,10 @@
 {% extends "base.html" %}
 
 {% block content %}
-	<h1>{{ training.name }} details</h1>
+	<h1>
+    {{ training.name }} details
+    <a href="{% url "gym-app:training-update" pk=training.id %}">Update</a>
+  </h1>
 
   <h3>
     Added to
@@ -9,9 +12,30 @@
     	{{ plan.name }}{% if not forloop.last %},{% endif %}
     {% endfor %}
   </h3>
-  <h3>Info about every exercise in this training</h3>
+
+  <h3>
+    Info about every exercise in this training
+    <a href="{% url "gym-app:training-exercise-create" training_pk=training.pk %}" class="btn btn-primary">
+      Add exercise
+    </a>
+  </h3>
+
   {% for t_exercise in training.training_exercises.all %}
-  	<h5>Name: {{ t_exercise.exercise.name }}</h5>
+  	<h5>
+      Name:
+      <a href="{% url "gym-app:exercise-detail" pk=t_exercise.exercise.pk%}" style="text-decoration: none">
+        {{ t_exercise.exercise.name }}
+      </a>
+
+      <a href="{% url "gym-app:training-exercise-update" pk=t_exercise.pk%}" style="text-decoration: none">
+        ✏️
+      </a>
+
+      <a href="{% url "gym-app:training-exercise-delete" pk=t_exercise.pk%}" style="text-decoration: none">
+        🗑️
+      </a>
+    </h5>
+
     <p>
       Category:
       {% for category in t_exercise.exercise.exercise_category.all %}

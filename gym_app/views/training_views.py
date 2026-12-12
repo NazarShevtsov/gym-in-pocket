@@ -1,8 +1,10 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.urls import reverse_lazy
+from django.db.models import Max
+from django.shortcuts import get_object_or_404
+from django.urls import reverse_lazy, reverse
 from django.views import generic
 
-from gym_app.forms import TrainingPlanForm, TrainingForm
+from gym_app.forms import TrainingPlanForm, TrainingExerciseForm
 from gym_app.models import TrainingExercise, TrainingPlan, Training
 
 
@@ -42,9 +44,14 @@ class TrainingPlanDeleteView(LoginRequiredMixin, generic.DeleteView):
 
 class TrainingCreateView(LoginRequiredMixin, generic.CreateView):
     model = Training
-    form_class = TrainingForm
-    success_url = reverse_lazy("gym-app:training-list")
+    fields = ("name",)
     template_name = "gym_app/training/training_form.html"
+
+    def get_success_url(self):
+        return reverse(
+            "gym-app:training-detail",
+            kwargs={"pk": self.object.pk}
+        )
 
 
 class TrainingListView(LoginRequiredMixin, generic.ListView):
@@ -57,17 +64,46 @@ class TrainingDetailView(LoginRequiredMixin, generic.DetailView):
     template_name = "gym_app/training/training_detail.html"
 
 
-"""class TrainingUpdateView(LoginRequiredMixin, generic.UpdateView):
+class TrainingUpdateView(LoginRequiredMixin, generic.UpdateView):
     model = Training
+    fields = ("name",)
     success_url = reverse_lazy("gym-app:training-list")
-    template_name = "gym_app/training/training_form.html"""
+    template_name = "gym_app/training/training_form.html"
 
 
 class TrainingExerciseCreateView(LoginRequiredMixin, generic.CreateView):
     model = TrainingExercise
-    fields = "__all__"
-    success_url = reverse_lazy("gym-app:training-exercise-list")
+    form_class = TrainingExerciseForm
     template_name = "gym_app/training/training_exercise_form.html"
+
+    def dispatch(self, request, *args, **kwargs):
+        self.training = get_object_or_404(
+            Training,
+            pk=self.kwargs["training_pk"]
+        )
+        return super().dispatch(request, *args, **kwargs)
+
+    def form_valid(self, form):
+        form.instance.training = self.training
+
+        last_order = self.training.training_exercises.aggregate(
+            max_order=Max("order")
+        )["max_order"]
+
+        form.instance.order = (last_order or 0) + 1
+
+        return super().form_valid(form)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["training"] = self.training
+        return context
+
+    def get_success_url(self):
+        return reverse(
+            "gym-app:training-detail",
+            kwargs={"pk": self.training.pk}
+        )
 
 
 class TrainingExerciseListView(LoginRequiredMixin, generic.ListView):

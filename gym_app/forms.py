@@ -27,12 +27,13 @@ class TrainingPlanForm(forms.ModelForm):
         fields = ("name", "description", "training")
 
 
-class TrainingForm(forms.ModelForm):
-    training_exercise = forms.ModelMultipleChoiceField(
-        queryset=TrainingExercise.objects.all(),
-        widget=CheckboxSelectMultiple()
-    )
-
+class TrainingExerciseForm(forms.ModelForm):
     class Meta:
-        model = Training
-        fields = ("name", "training_exercise")
+        model = TrainingExercise
+        fields = (
+            "exercise",
+            "target_weight",
+            "target_sets",
+            "target_reps",
+            "rest_seconds",
+        )
