@@ -10,12 +10,13 @@ urlpatterns = [
     path("exercise-list/create/", views.ExerciseCreateView.as_view(), name="exercise-create"),
     path("exercise-list/<int:pk>/update/", views.ExerciseUpdateView.as_view(), name="exercise-update"),
     path("exercise-list/<int:pk>/detail/", views.ExerciseDetailView.as_view(), name="exercise-detail"),
-    path("training-plan/create", views.TrainingPlanCreateView.as_view(), name="training-plan-create"),
+    path("training-plan/create/", views.TrainingPlanCreateView.as_view(), name="training-plan-create"),
     path("training-plan/<int:pk>/update/", views.TrainingPlanUpdateView.as_view(), name="training-plan-update"),
     path("training-plan/<int:pk>/detail/", views.TrainingPlanDetailView.as_view(), name="training-plan-detail"),
     path("training-plan/<int:pk>/delete/", views.TrainingPlanDeleteView.as_view(), name="training-plan-delete"),
-    path("training-plan/list", views.TrainingPlanListView.as_view(), name="training-plan-list"),
-    path("trainings-list/", views.TrainingListView.as_view(), name="trainings-list")
+    path("training-plan/list/", views.TrainingPlanListView.as_view(), name="training-plan-list"),
+    path("training-list/create/", views.TrainingCreateView.as_view(), name="training-create"),
+    path("training-list/", views.TrainingListView.as_view(), name="trainings-list")
 ]
 
 app_name = "gym_app"

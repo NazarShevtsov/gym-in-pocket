@@ -33,8 +33,7 @@ class TrainingPlanAdmin(admin.ModelAdmin):
 
 @admin.register(Training)
 class TrainingAdmin(admin.ModelAdmin):
-    list_display = ("name", "training_plan",)
-    list_filter = ("training_plan", )
+    list_display = ("name",)
 
 
 @admin.register(TrainingExercise)

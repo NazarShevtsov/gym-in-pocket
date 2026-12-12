@@ -41,6 +41,13 @@ class Exercise(models.Model):
         return f"{self.name}"
 
 
+class Training(models.Model):
+    name = models.CharField(max_length=200)
+
+    def __str__(self) -> str:
+        return self.name
+
+
 class TrainingPlan(models.Model):
     name = models.CharField(max_length=100)
     description = models.TextField(null=True, blank=True)
@@ -51,19 +58,10 @@ class TrainingPlan(models.Model):
         blank=True,
         related_name="training_plans"
     )
-
-    def __str__(self) -> str:
-        return self.name
-
-
-class Training(models.Model):
-    name = models.CharField(max_length=200)
-    training_plan = models.ForeignKey(
-        TrainingPlan,
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
-        related_name="trainings"
+    training = models.ManyToManyField(
+        Training,
+        related_name="training_plans",
+        blank=True
     )
 
     def __str__(self) -> str:

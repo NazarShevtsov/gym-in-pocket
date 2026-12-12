@@ -40,6 +40,13 @@ class TrainingPlanDeleteView(LoginRequiredMixin, generic.DeleteView):
     success_url = reverse_lazy("gym-app:training-plan-list")
 
 
+class TrainingCreateView(LoginRequiredMixin, generic.CreateView):
+    model = Training
+    fields = ("name",)
+    success_url = reverse_lazy("gym-app:trainings-list")
+    template_name = "gym_app/training/training_form.html"
+
+
 class TrainingListView(LoginRequiredMixin, generic.ListView):
     model = Training
     template_name = "gym_app/training/training_list.html"
