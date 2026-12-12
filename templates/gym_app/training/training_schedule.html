@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+	<h1>List of scheduled trainings</h1>
+
+  <ul>
+    {% for training_schedule in trainingschedule_list %}
+    	<li>{{ training_schedule }} </li>
+    {% endfor %}
+  </ul>
+{% endblock %}

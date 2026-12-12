@@ -23,7 +23,8 @@ urlpatterns = [
     path("training-exercise-list/<int:pk>/detail/", views.TrainingExerciseDetailView.as_view(), name="training-exercise-detail"),
     path("training-exercise-list/<int:pk>/update/", views.TrainingExerciseUpdateView.as_view(), name="training-exercise-update"),
     path("training-exercise-list/<int:pk>/delete/", views.TrainingExerciseDeleteView.as_view(), name="training-exercise-delete"),
-    path("training-exercise-list/", views.TrainingExerciseListView.as_view(), name="training-exercise-list")
+    path("training-exercise-list/", views.TrainingExerciseListView.as_view(), name="training-exercise-list"),
+    path("training-schedule/", views.TrainingScheduleListView.as_view(), name="training-schedule")
 ]
 
 app_name = "gym_app"
