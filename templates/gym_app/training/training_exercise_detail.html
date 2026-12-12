@@ -1,7 +1,15 @@
 {% extends "base.html" %}
 
 {% block content %}
-	<h1>{{ trainingexercise.exercise.name }} details</h1>
+	<h1>
+    {{ trainingexercise.exercise.name }} details
+    <a href="{% url "gym-app:training-exercise-update" pk=trainingexercise.id%}" style="text-decoration: none">
+      Update
+    </a>
+    <a href="{% url "gym-app:training-exercise-delete" pk=trainingexercise.id%}" style="text-decoration: none">
+      Delete
+    </a>
+  </h1>
 
   <h3>Added to {{ trainingexercise.training.name }}</h3>
   <h5>

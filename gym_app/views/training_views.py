@@ -67,3 +67,16 @@ class TrainingExerciseListView(LoginRequiredMixin, generic.ListView):
 class TrainingExerciseDetailView(LoginRequiredMixin, generic.DetailView):
     model = TrainingExercise
     template_name = "gym_app/training/training_exercise_detail.html"
+
+
+class TrainingExerciseUpdateView(LoginRequiredMixin, generic.UpdateView):
+    model = TrainingExercise
+    fields = "__all__"
+    success_url = reverse_lazy("gym-app:training-exercise-list")
+    template_name = "gym_app/training/training_exercise_form.html"
+
+
+class TrainingExerciseDeleteView(LoginRequiredMixin, generic.DeleteView):
+    model = TrainingExercise
+    success_url = reverse_lazy("gym-app:training-exercise-list")
+    template_name = "gym_app/training/training_exercise_delete.html"
