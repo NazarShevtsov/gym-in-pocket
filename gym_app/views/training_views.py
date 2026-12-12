@@ -2,7 +2,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views import generic
 
-from gym_app.forms import TrainingPlanForm
+from gym_app.forms import TrainingPlanForm, TrainingForm
 from gym_app.models import TrainingExercise, TrainingPlan, Training
 
 
@@ -42,7 +42,7 @@ class TrainingPlanDeleteView(LoginRequiredMixin, generic.DeleteView):
 
 class TrainingCreateView(LoginRequiredMixin, generic.CreateView):
     model = Training
-    fields = ("name",)
+    form_class = TrainingForm
     success_url = reverse_lazy("gym-app:training-list")
     template_name = "gym_app/training/training_form.html"
 
@@ -55,6 +55,12 @@ class TrainingListView(LoginRequiredMixin, generic.ListView):
 class TrainingDetailView(LoginRequiredMixin, generic.DetailView):
     model = Training
     template_name = "gym_app/training/training_detail.html"
+
+
+"""class TrainingUpdateView(LoginRequiredMixin, generic.UpdateView):
+    model = Training
+    success_url = reverse_lazy("gym-app:training-list")
+    template_name = "gym_app/training/training_form.html"""
 
 
 class TrainingExerciseCreateView(LoginRequiredMixin, generic.CreateView):

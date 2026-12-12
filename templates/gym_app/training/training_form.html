@@ -6,7 +6,23 @@
 
   <form method="post">
     {% csrf_token %}
-    {{ form|crispy }}
+    {{ form.name|as_crispy_field }}
+
+        <div class="mb-3">
+            <label class="form-label">Training exercise</label>
+
+            {% for checkbox in form.training_exercise %}
+                <div>
+                    {{ checkbox.tag }}
+
+                    <a href="{% url 'gym-app:training-exercise-detail' checkbox.data.value %}">
+                        {{ checkbox.choice_label }}
+                    </a>
+                </div>
+            {% endfor %}
+
+            {{ form.training_exercise.errors }}
+        </div>
     <input type="submit" value="Submit" class="btn btn-primary">
     <button type="button" onclick="history.back()" class="btn btn-secondary">
       Back

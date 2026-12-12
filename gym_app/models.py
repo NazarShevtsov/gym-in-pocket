@@ -98,6 +98,9 @@ class TrainingExercise(models.Model):
             )
         ]
 
+    def __str__(self) -> str:
+        return self.exercise.name
+
 
 class TrainingSchedule(models.Model):
 
