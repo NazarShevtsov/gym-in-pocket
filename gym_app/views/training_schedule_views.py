@@ -20,3 +20,8 @@ class TrainingScheduleCreateView(LoginRequiredMixin, generic.CreateView):
 class TrainingScheduleListView(LoginRequiredMixin, generic.ListView):
     model = TrainingSchedule
     template_name = "gym_app/training/training_schedule.html"
+
+
+class TrainingScheduleDetailView(LoginRequiredMixin, generic.DetailView):
+    model = TrainingSchedule
+    template_name = "gym_app/training/training_schedule_detail.html"

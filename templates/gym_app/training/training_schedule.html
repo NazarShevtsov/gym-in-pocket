@@ -5,7 +5,11 @@
 
   <ul>
     {% for training_schedule in trainingschedule_list %}
-    	<li>{{ training_schedule }} </li>
+      <li>
+        <a href="{% url "gym-app:trainining-schedule-detail" pk=training_schedule.id %}">
+          {{ training_schedule }}
+        </a>
+      </li>
     {% endfor %}
   </ul>
 {% endblock %}
