@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+	<h1>Are you shure you want to delete {{ trainingschedule }}?</h1>
+
+  <form method="post">
+    {% csrf_token %}
+    <input type="submit" value="Yes" class="btn btn-primary">
+    <button type="button" onclick="history.back()" class="btn btn-secondary">No</button>
+  </form>
+{% endblock %}

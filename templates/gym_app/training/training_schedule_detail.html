@@ -6,6 +6,9 @@
     <a href="{% url "gym_app:training-schedule-update" pk=trainingschedule.id %}" style="text-decoration: none">
       Update
     </a>
+    <a href="{% url "gym_app:training-schedule-delete" pk=trainingschedule.id %}" style="text-decoration: none">
+      Delete
+    </a>
   </h1>
 
   <p><b>Status:</b> {{ trainingschedule.status }}</p>

@@ -6,7 +6,7 @@
   <ul>
     {% for training_schedule in trainingschedule_list %}
       <li>
-        <a href="{% url "gym-app:trainining-schedule-detail" pk=training_schedule.id %}">
+        <a href="{% url "gym-app:training-schedule-detail" pk=training_schedule.id %}">
           {{ training_schedule }}
         </a>
       </li>
