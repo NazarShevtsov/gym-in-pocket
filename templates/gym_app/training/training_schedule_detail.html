@@ -1,7 +1,12 @@
 {% extends "base.html" %}
 
 {% block content %}
-	<h1>Detail about {{ trainingschedule }}</h1>
+	<h1>
+    Detail about {{ trainingschedule }}
+    <a href="{% url "gym_app:training-schedule-update" pk=trainingschedule.id %}" style="text-decoration: none">
+      Update
+    </a>
+  </h1>
 
   <p><b>Status:</b> {{ trainingschedule.status }}</p>
   <p><b>Created at:</b> {{ trainingschedule.created_at }}</p>

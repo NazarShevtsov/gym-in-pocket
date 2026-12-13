@@ -22,6 +22,13 @@ class TrainingScheduleListView(LoginRequiredMixin, generic.ListView):
     template_name = "gym_app/training/training_schedule.html"
 
 
+class TrainingScheduleUpdateView(LoginRequiredMixin, generic.UpdateView):
+    model = TrainingSchedule
+    form_class = TrainingScheduleForm
+    success_url = reverse_lazy("gym-app:training-schedule")
+    template_name = "gym_app/training/training_schedule_form.html"
+
+
 class TrainingScheduleDetailView(LoginRequiredMixin, generic.DetailView):
     model = TrainingSchedule
     template_name = "gym_app/training/training_schedule_detail.html"
