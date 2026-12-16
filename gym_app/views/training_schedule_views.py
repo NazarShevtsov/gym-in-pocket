@@ -1,4 +1,5 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.http.response import JsonResponse
 from django.urls import reverse_lazy
 from django.views import generic
 
@@ -38,6 +39,25 @@ class TrainingScheduleDeleteView(LoginRequiredMixin, generic.DeleteView):
     model = TrainingSchedule
     success_url = reverse_lazy("gym-app:training-schedule")
     template_name = "gym_app/training/training_schedule_delete.html"
+
+
+class TrainingScheduleEventView(LoginRequiredMixin, generic.View):
+    model = TrainingSchedule
+
+    def get(self, request, *args, **kwargs):
+        queryset = TrainingSchedule.objects.filter(user=self.request.user)
+        queryset = queryset.select_related("training")
+
+        json_result = []
+        for query in queryset:
+            json_result.append({
+                "id": query.id,
+                "title": query.training.name,
+                "start": query.schedule_date,
+                "status": query.status
+            })
+        return JsonResponse(json_result, safe=False)
+
 
 
 class TrainingCalendarView(LoginRequiredMixin, generic.TemplateView):
