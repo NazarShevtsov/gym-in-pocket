@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block extra_head %}
     <!--Full Calendar JS-->
@@ -14,17 +15,9 @@
 {% endblock %}
 
 {% block content %}
-	<h1>Full calendar</h1>
+	<h1 style="text-align: center">Training Schedule</h1>
   <div class="calendar-container">
     <div id="calendar"></div>
   </div>
-  <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const calendarEl = document.getElementById("calendar");
-        const calendar = new FullCalendar.Calendar(calendarEl, {
-          initialView: "dayGridMonth",
-        });
-        calendar.render();
-      });
-    </script>
+  <script src="{% static "js/training_calendar.js" %}"></script>
 {% endblock %}
