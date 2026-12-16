@@ -38,3 +38,7 @@ class TrainingScheduleDeleteView(LoginRequiredMixin, generic.DeleteView):
     model = TrainingSchedule
     success_url = reverse_lazy("gym-app:training-schedule")
     template_name = "gym_app/training/training_schedule_delete.html"
+
+
+class TrainingCalendarView(LoginRequiredMixin, generic.TemplateView):
+    template_name = "gym_app/training/training_calendar.html"
