@@ -9,6 +9,13 @@ document.addEventListener("DOMContentLoaded", function () {
             right: 'prev today next'
         },
         events: eventsUrl,
+        eventClick: function(info) {
+            info.jsEvent.preventDefault();
+
+            if(info.event.extendedProps.detail_url){
+                window.location.href = info.event.extendedProps.detail_url;
+            }
+        }
     });
     calendar.render();
 });

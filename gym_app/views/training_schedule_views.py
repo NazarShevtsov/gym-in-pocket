@@ -1,6 +1,6 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http.response import JsonResponse
-from django.urls import reverse_lazy
+from django.urls import reverse_lazy, reverse
 from django.views import generic
 
 from gym_app.forms import TrainingScheduleForm
@@ -54,7 +54,8 @@ class TrainingScheduleEventView(LoginRequiredMixin, generic.View):
                 "id": query.id,
                 "title": query.training.name,
                 "start": query.schedule_date,
-                "status": query.status
+                "status": query.status,
+                "detail_url": reverse("gym-app:training-schedule-detail", kwargs={"pk": query.id})
             })
         return JsonResponse(json_result, safe=False)
 
