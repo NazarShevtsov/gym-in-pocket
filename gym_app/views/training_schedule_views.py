@@ -1,3 +1,5 @@
+from typing import Any
+
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http.response import JsonResponse
 from django.urls import reverse_lazy, reverse
@@ -16,6 +18,15 @@ class TrainingScheduleCreateView(LoginRequiredMixin, generic.CreateView):
     def form_valid(self, form):
         form.instance.user =self.request.user
         return super().form_valid(form)
+
+    def get_initial(self):
+        schedule_date_initial = super().get_initial()
+        schedule_date = self.request.GET.get("date")
+
+        if schedule_date:
+            schedule_date_initial["schedule_date"] = schedule_date
+
+        return schedule_date_initial
 
 
 class TrainingScheduleListView(LoginRequiredMixin, generic.ListView):
