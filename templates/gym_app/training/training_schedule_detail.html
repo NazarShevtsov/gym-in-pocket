@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block content %}
 	<h1>
@@ -10,6 +11,24 @@
       Delete
     </a>
   </h1>
+  <p>Training {{ trainingschedule.training.name }}</p>
+  <p>Exercises:</p>
+  <ul>
+    {% for t_exercise in trainingschedule.training.training_exercises.all %}
+      {% if t_exercise.exercise.image %}
+        <div>
+          <img src="{{ t_exercise.exercise.image.url }}" alt="{{ t_exercise.exercise.name }} photo" width="300">
+        </div>
+      {% else %}
+        <div>
+          <img src="{% static "img/no-image.jpg" %}" alt="No image" width="300">
+        </div>
+      {% endif %}
+      <li>{{ t_exercise.exercise.name }}</li>
+      <li>Sets: {{ t_exercise.target_sets }} x {{ t_exercise.target_reps }}</li>
+      <li>Rest: {{ t_exercise.rest_seconds }} seconds</li>
+    {% endfor %}
+  </ul>
 
   <p><b>Status:</b> {{ trainingschedule.status }}</p>
   <p><b>Created at:</b> {{ trainingschedule.created_at }}</p>
