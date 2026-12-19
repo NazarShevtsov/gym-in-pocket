@@ -157,7 +157,7 @@ class TrainingSessionCreateView(LoginRequiredMixin, generic.CreateView):
     def get_success_url(self):
         return reverse(
             "gym-app:training-session-detail",
-            kwargs={"pk": self.training_session.pk}
+            kwargs={"pk": self.object.pk}
         )
 
 
