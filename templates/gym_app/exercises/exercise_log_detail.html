@@ -50,8 +50,17 @@
       {{ set_form|crispy }}
       <button type="submit">Add Set</button>
     </form>
-  {% else %}
-      <p>All target sets completed!</p>
+  {% endif %}
+  {% if not can_add_set %}
+    <p>All target sets completed!</p>
+
+    <form method="post"
+          action="{% url 'gym-app:exercise-log-complete' pk=exerciselog.pk %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-success">
+            Finish Exercise
+        </button>
+    </form>
   {% endif %}
 
 {% endblock %}

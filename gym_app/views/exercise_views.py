@@ -2,6 +2,7 @@ from django.db import transaction
 from django.db.models import Max
 from django.shortcuts import get_object_or_404, render, redirect
 from django.urls import reverse_lazy, reverse
+from django.utils import timezone
 from django.views import generic, View
 from django.contrib.auth.mixins import LoginRequiredMixin
 
@@ -167,4 +168,64 @@ class ExerciseSetCreateView(LoginRequiredMixin, generic.CreateView):
         return reverse(
             "gym-app:training-session-exercise-log-detail",
             kwargs={"pk": self.exercise_log.pk}
+        )
+
+
+class ExerciseLogCompletedView(LoginRequiredMixin, View):
+    def post(self, request, *args, **kwargs):
+        with transaction.atomic():
+            exercise_log = get_object_or_404(
+                ExerciseLog.objects.select_for_update(),
+                pk=kwargs["pk"],
+                training_session__user=request.user
+            )
+
+            training_session = exercise_log.training_session
+
+            training_exercise = get_object_or_404(
+                TrainingExercise,
+                training=training_session.training,
+                exercise=exercise_log.exercise
+            )
+
+            completed_sets = exercise_log.exercise_sets.filter(
+                completed=True
+            ).count()
+
+            if completed_sets < training_exercise.target_sets:
+                return redirect(
+                    "gym-app:training-session-exercise-log-detail",
+                    pk=exercise_log.pk
+                )
+
+            exercise_log.status = ExerciseLog.Status.COMPLETED
+            exercise_log.save(update_fields=["status"])
+
+            all_training_exercise = training_session.training.training_exercises.all()
+
+            for item in all_training_exercise:
+                matching_log = training_session.exercise_logs.filter(
+                    exercise=item.exercise,
+                    status=ExerciseLog.Status.COMPLETED
+                ).exists()
+
+                if not matching_log:
+                    return reverse(
+                        "gym-app:training-session-exercise-log-detail",
+                        pk=training_session.pk
+                    )
+
+            training_session.status = TrainingSession.Status.COMPLETED
+            training_session.finished_at = timezone.now()
+            training_session.save(
+                update_fields=["status", "finished_at"]
+            )
+
+            if training_session.schedule:
+                training_session.schedule.status = TrainingSession.Status.COMPLETED
+                training_session.schedule.save(update_fields=["status"])
+
+        return redirect(
+            "gym-app:training-session-detail",
+            pk=training_session.pk
         )

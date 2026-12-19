@@ -173,6 +173,17 @@ class TrainingSession(models.Model):
 
 
 class ExerciseLog(models.Model):
+    class Status(models.TextChoices):
+        IN_PROGRESS = "in_progress", "In progress"
+        COMPLETED = "completed", "Completed"
+        SKIPPED = "skipped", "Skipped"
+
+    status = models.CharField(
+        max_length=50,
+        choices=Status.choices,
+        default=Status.IN_PROGRESS
+    )
+
     order = models.PositiveSmallIntegerField()
     training_session = models.ForeignKey(
         TrainingSession,
