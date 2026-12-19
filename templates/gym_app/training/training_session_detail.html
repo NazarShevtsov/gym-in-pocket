@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load crispy_forms_filters %}
 {% load static %}
 
 {% block content %}
@@ -21,12 +22,10 @@
       <li>{{ t_exercise.exercise.name }}</li>
       <li>Sets: {{ t_exercise.target_sets }} x {{ t_exercise.target_reps }}</li>
       <li>Rest: {{ t_exercise.rest_seconds }} seconds</li>
-      <a
-          href="{% url "gym-app:training-exercise-log-create" session_pk=trainingsession.id training_exercise_pk=t_exercise.id%}"
-          class="btn btn-primary"
-      >
-        Start exercise
-      </a>
+      <form method="post" action="{% url "gym-app:training-exercise-log-create" session_pk=trainingsession.id training_exercise_pk=t_exercise.id %}">
+        {% csrf_token %}
+        <input type="submit" value="Start Exercise" class="btn btn-primary">
+      </form>
     {% endfor %}
   </ul>
 

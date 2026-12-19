@@ -1,5 +1,31 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block content %}
+  <h1>{{ exerciselog.exercise.name }}</h1>
+  {% if exerciselog.exercise.image %}
+    <div>
+      <img src="{{ exerciselog.exercise.image.url }}" alt="{{ exerciselog.exercise.name }} photo" width="300">
+    </div>
+  {% else %}
+    <div>
+      <img src="{% static "img/no-image.jpg" %}" alt="No image" width="300">
+    </div>
+  {% endif %}
+
+  <h2>Exercise details</h2>
+
+  <p>Order: {{ exerciselog.order }}</p>
+
+  {% with t_exercise=exerciselog.training_session.training.training_exercises.all %}
+    {% for item in t_exercise %}
+      {% if item.exercise_id == exerciselog.exercise_id %}
+        <p>Target sets: {{ item.target_sets }}</p>
+        <p>Target reps: {{ item.target_reps }}</p>
+        <p>Target weight: {{ item.target_weight|default:"Not specified" }}</p>
+        <p>Rest: {{ item.rest_seconds }} seconds</p>
+      {% endif %}
+    {% endfor %}
+  {% endwith %}
 
 {% endblock %}

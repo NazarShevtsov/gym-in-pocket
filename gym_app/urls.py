@@ -33,7 +33,7 @@ urlpatterns = [
     path("training-schedule/calendar/events/", views.TrainingScheduleEventView.as_view(), name="training-calendar-events"),
     path("training-session/<int:schedule_pk>/create/", views.TrainingSessionCreateView.as_view(), name="training-session-create"),
     path("training-session/<int:pk>/detail/", views.TrainingSessionDetailView.as_view(), name="training-session-detail"),
-    path("training-session/<int:schedule_pk>/exercise/<int:training_exercise_pk>/start/", views.ExerciseLogCreateView.as_view(), name="training-exercise-log-create"),
+    path("training-session/<int:session_pk>/exercise/<int:training_exercise_pk>/start/", views.ExerciseLogCreateView.as_view(), name="training-exercise-log-create"),
     path("training-session/exercise-log/<int:pk>/detail", views.ExerciseLogDetailView.as_view(), name="training-session-exercise-log-detail")
 ]
 

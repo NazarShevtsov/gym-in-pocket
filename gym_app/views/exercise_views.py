@@ -64,8 +64,9 @@ class ExerciseLogCreateView(LoginRequiredMixin, generic.CreateView):
         return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):
-        form.instance.session = self.session
-        form.instance.training_exercise = self.training_exercise
+        form.instance.training_session = self.session
+        form.instance.exercise = self.training_exercise.exercise
+        form.instance.order = self.training_exercise.order
 
         return super().form_valid(form)
 
