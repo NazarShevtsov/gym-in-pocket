@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+	<h1>Training session {{ trainingsession.pk }}</h1>
+
+  <p>Status: {{ trainingsession.status }}</p>
+  <p>Started: {{ trainingsession.started_at}}</p>
+
+{% endblock %}

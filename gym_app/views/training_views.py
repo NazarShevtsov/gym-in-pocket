@@ -1,11 +1,11 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Max
-from django.shortcuts import get_object_or_404
+from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy, reverse
 from django.views import generic
 
-from gym_app.forms import TrainingPlanForm, TrainingExerciseForm
-from gym_app.models import TrainingExercise, TrainingPlan, Training
+from gym_app.forms import TrainingPlanForm, TrainingExerciseForm, TrainingSessionForm
+from gym_app.models import TrainingExercise, TrainingPlan, Training, TrainingSession, TrainingSchedule
 
 
 class TrainingPlanCreateView(LoginRequiredMixin, generic.CreateView):
@@ -127,3 +127,35 @@ class TrainingExerciseDeleteView(LoginRequiredMixin, generic.DeleteView):
     model = TrainingExercise
     success_url = reverse_lazy("gym-app:training-exercise-list")
     template_name = "gym_app/training/training_exercise_delete.html"
+
+
+class TrainingSessionCreateView(LoginRequiredMixin, generic.CreateView):
+    model = TrainingSession
+    form_class = TrainingSessionForm
+    success_url = reverse_lazy("gym-app:training-schedule")
+    template_name = "gym_app/training/training_session_form.html"
+
+    def dispatch(self, request, *args, **kwargs):
+        self.schedule = get_object_or_404(
+            TrainingSchedule,
+            pk=kwargs["schedule_pk"],
+            user=request.user
+        )
+
+        if hasattr(self.schedule, "training_sessions"):
+            return redirect(
+                "gym-app:training-session-detail",
+                pk=self.schedule.training_sessions.pk
+            )
+        return super().dispatch(request, *args, **kwargs)
+
+    def form_valid(self, form):
+        form.instance.user = self.request.user
+        form.instance.training = self.schedule.training
+        form.instance.schedule = self.schedule
+        return super().form_valid(form)
+
+
+class TrainingSessionDetailView(LoginRequiredMixin, generic.DetailView):
+    model = TrainingSession
+    template_name = "gym_app/training/training_session_detail.html"

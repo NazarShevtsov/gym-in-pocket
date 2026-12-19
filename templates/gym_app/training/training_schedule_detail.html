@@ -2,15 +2,18 @@
 {% load static %}
 
 {% block content %}
-	<h1>
-    Detail about {{ trainingschedule }}
-    <a href="{% url "gym_app:training-schedule-update" pk=trainingschedule.id %}" style="text-decoration: none">
-      Update
-    </a>
-    <a href="{% url "gym_app:training-schedule-delete" pk=trainingschedule.id %}" style="text-decoration: none">
-      Delete
-    </a>
-  </h1>
+  <div>
+    <h1>
+      Detail about {{ trainingschedule }}
+      <a href="{% url "gym_app:training-schedule-update" pk=trainingschedule.id %}" style="text-decoration: none">
+        Update
+      </a>
+      <a href="{% url "gym_app:training-schedule-delete" pk=trainingschedule.id %}" style="text-decoration: none">
+        Delete
+      </a>
+    </h1>
+    <a href="{% url "gym-app:training-session-create" schedule_pk=object.pk%}" class="btn btn-primary">Start training</a>
+  </div>
   <p>Training {{ trainingschedule.training.name }}</p>
   <p>Exercises:</p>
   <ul>
