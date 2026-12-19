@@ -3,7 +3,7 @@ from django.forms.fields import MultipleChoiceField
 from django.forms.widgets import CheckboxSelectMultiple
 
 from gym_app.models import Exercise, ExerciseCategory, TrainingPlan, Training, TrainingExercise, TrainingSchedule, \
-    TrainingSession, ExerciseLog
+    TrainingSession, ExerciseLog, ExerciseSet
 
 
 class ExerciseForm(forms.ModelForm):
@@ -56,3 +56,9 @@ class ExerciseLogForm(forms.ModelForm):
     class Meta:
         model = ExerciseLog
         fields = ()
+
+
+class ExerciseSetForm(forms.ModelForm):
+    class Meta:
+        model = ExerciseSet
+        fields = ("weight", "rep",)

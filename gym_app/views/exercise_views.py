@@ -1,10 +1,11 @@
-from django.shortcuts import get_object_or_404
+from django.db.models import Max
+from django.shortcuts import get_object_or_404, render
 from django.urls import reverse_lazy, reverse
 from django.views import generic
 from django.contrib.auth.mixins import LoginRequiredMixin
 
-from gym_app.models import Exercise, ExerciseCategory, ExerciseLog, TrainingSession, TrainingExercise
-from gym_app.forms import ExerciseForm, ExerciseLogForm
+from gym_app.models import Exercise, ExerciseCategory, ExerciseLog, TrainingSession, TrainingExercise, ExerciseSet
+from gym_app.forms import ExerciseForm, ExerciseLogForm, ExerciseSetForm
 
 
 class ExerciseCategoryCreateView(LoginRequiredMixin, generic.CreateView):
@@ -80,3 +81,54 @@ class ExerciseLogCreateView(LoginRequiredMixin, generic.CreateView):
 class ExerciseLogDetailView(LoginRequiredMixin, generic.DetailView):
     model = ExerciseLog
     template_name = "gym_app/exercises/exercise_log_detail.html"
+
+    def get_queryset(self):
+        return ExerciseLog.objects.filter(
+            training_session__user=self.request.user
+        )
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["set_form"] = ExerciseSetForm()
+        return context
+
+
+class ExerciseSetCreateView(LoginRequiredMixin, generic.CreateView):
+    model = ExerciseSet
+    form_class = ExerciseSetForm
+    template_name = "gym_app/exercises/exercise_set_form.html"
+
+    def dispatch(self, request, *args, **kwargs):
+        self.exercise_log = get_object_or_404(
+            ExerciseLog,
+            pk=kwargs["exercise_log_pk"],
+            training_session__user=request.user
+        )
+        return super().dispatch(request, *args, **kwargs)
+
+    def form_valid(self, form):
+        form.instance.exercise_log = self.exercise_log
+        form.instance.completed = True
+
+        last_set_number = self.exercise_log.exercise_sets.aggregate(
+            Max("set_number")
+        )["set_number__max"]
+
+        form.instance.set_number = (last_set_number or 0) + 1
+        return super().form_valid(form)
+
+    def form_invalid(self, form):
+        return render(
+            self.request,
+            "gym_app/exercises/exercise_log_detail.html",
+            {
+                "exerciselog": self.exercise_log,
+                "set_form": form,
+            }
+        )
+
+    def get_success_url(self):
+        return reverse(
+            "gym-app:training-session-exercise-log-detail",
+            kwargs={"pk": self.exercise_log.pk}
+        )

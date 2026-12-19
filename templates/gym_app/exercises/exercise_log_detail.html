@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load crispy_forms_filters %}
 {% load static %}
 
 {% block content %}
@@ -27,5 +28,32 @@
       {% endif %}
     {% endfor %}
   {% endwith %}
+
+  <h2>Exercise Sets</h2>
+
+  {% for exercise_set in exerciselog.exercise_sets.all %}
+      <div class="card mb-3 p-3">
+          <h3>Set {{ exercise_set.set_number }}</h3>
+          <p>Weight: {{ exercise_set.weight }} kg</p>
+          <p>Reps: {{ exercise_set.rep }}</p>
+          <p>Completed: {{ exercise_set.completed|yesno:"Yes,No" }}</p>
+      </div>
+  {% empty %}
+      <p>You haven't added any sets yet.</p>
+  {% endfor %}
+
+  <h3>Add set</h3>
+
+  <form method="post"
+        action="{% url 'gym-app:exercise-set-create' exercise_log_pk=exerciselog.pk %}">
+
+      {% csrf_token %}
+
+      {{ set_form|crispy }}
+
+      <button type="submit" class="btn btn-primary">
+          Add Set
+      </button>
+  </form>
 
 {% endblock %}
