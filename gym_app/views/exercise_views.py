@@ -1,9 +1,11 @@
-from django.urls import reverse_lazy
+from django.shortcuts import get_object_or_404
+from django.urls import reverse_lazy, reverse
 from django.views import generic
 from django.contrib.auth.mixins import LoginRequiredMixin
 
-from gym_app.models import Exercise, ExerciseCategory
-from gym_app.forms import ExerciseForm
+from gym_app.models import Exercise, ExerciseCategory, ExerciseLog, TrainingSession, TrainingExercise
+from gym_app.forms import ExerciseForm, ExerciseLogForm
+
 
 class ExerciseCategoryCreateView(LoginRequiredMixin, generic.CreateView):
     model = ExerciseCategory
@@ -39,3 +41,41 @@ class ExerciseUpdateView(LoginRequiredMixin, generic.UpdateView):
 class ExerciseDetailView(LoginRequiredMixin, generic.DetailView):
     model = Exercise
     template_name = "gym_app/exercises/exercise_detail.html"
+
+
+class ExerciseLogCreateView(LoginRequiredMixin, generic.CreateView):
+    model = ExerciseLog
+    form_class = ExerciseLogForm
+    template_name = "gym_app/exercises/exercise_log_form.html"
+
+    def dispatch(self, request, *args, **kwargs):
+        self.session = get_object_or_404(
+            TrainingSession,
+            pk=kwargs["session_pk"],
+            user=request.user
+        )
+
+        self.training_exercise = get_object_or_404(
+            TrainingExercise,
+            pk=kwargs["training_exercise_pk"],
+            training=self.session.training
+        )
+
+        return super().dispatch(request, *args, **kwargs)
+
+    def form_valid(self, form):
+        form.instance.session = self.session
+        form.instance.training_exercise = self.training_exercise
+
+        return super().form_valid(form)
+
+    def get_success_url(self):
+        return reverse(
+            "gym-app:training-session-exercise-log-detail",
+            kwargs={"pk": self.object.pk}
+        )
+
+
+class ExerciseLogDetailView(LoginRequiredMixin, generic.DetailView):
+    model = ExerciseLog
+    template_name = "gym_app/exercises/exercise_log_detail.html"

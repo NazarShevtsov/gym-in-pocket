@@ -1,9 +1,33 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block content %}
 	<h1>Training session {{ trainingsession.pk }}</h1>
 
   <p>Status: {{ trainingsession.status }}</p>
   <p>Started: {{ trainingsession.started_at}}</p>
+
+  <ul>
+    {% for t_exercise in trainingsession.training.training_exercises.all %}
+      {% if t_exercise.exercise.image %}
+        <div>
+          <img src="{{ t_exercise.exercise.image.url }}" alt="{{ t_exercise.exercise.name }} photo" width="300">
+        </div>
+      {% else %}
+        <div>
+          <img src="{% static "img/no-image.jpg" %}" alt="No image" width="300">
+        </div>
+      {% endif %}
+      <li>{{ t_exercise.exercise.name }}</li>
+      <li>Sets: {{ t_exercise.target_sets }} x {{ t_exercise.target_reps }}</li>
+      <li>Rest: {{ t_exercise.rest_seconds }} seconds</li>
+      <a
+          href="{% url "gym-app:training-exercise-log-create" session_pk=trainingsession.id training_exercise_pk=t_exercise.id%}"
+          class="btn btn-primary"
+      >
+        Start exercise
+      </a>
+    {% endfor %}
+  </ul>
 
 {% endblock %}
