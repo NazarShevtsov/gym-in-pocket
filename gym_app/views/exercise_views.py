@@ -210,8 +210,8 @@ class ExerciseLogCompletedView(LoginRequiredMixin, View):
                 ).exists()
 
                 if not matching_log:
-                    return reverse(
-                        "gym-app:training-session-exercise-log-detail",
+                    return redirect(
+                        "gym-app:training-session-detail",
                         pk=training_session.pk
                     )
 
