@@ -132,7 +132,6 @@ class TrainingExerciseDeleteView(LoginRequiredMixin, generic.DeleteView):
 class TrainingSessionCreateView(LoginRequiredMixin, generic.CreateView):
     model = TrainingSession
     form_class = TrainingSessionForm
-    success_url = reverse_lazy("gym-app:training-schedule")
     template_name = "gym_app/training/training_session_form.html"
 
     def dispatch(self, request, *args, **kwargs):
@@ -154,6 +153,12 @@ class TrainingSessionCreateView(LoginRequiredMixin, generic.CreateView):
         form.instance.training = self.schedule.training
         form.instance.schedule = self.schedule
         return super().form_valid(form)
+
+    def get_success_url(self):
+        return reverse(
+            "gym-app:training-session-detail",
+            kwargs={"pk": self.training_session.pk}
+        )
 
 
 class TrainingSessionDetailView(LoginRequiredMixin, generic.DetailView):

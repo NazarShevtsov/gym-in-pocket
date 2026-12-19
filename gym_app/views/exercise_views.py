@@ -226,6 +226,5 @@ class ExerciseLogCompletedView(LoginRequiredMixin, View):
                 training_session.schedule.save(update_fields=["status"])
 
         return redirect(
-            "gym-app:training-session-detail",
-            pk=training_session.pk
+            "gym-app:training-calendar",
         )
