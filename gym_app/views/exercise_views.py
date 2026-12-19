@@ -1,7 +1,8 @@
+from django.db import transaction
 from django.db.models import Max
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, render, redirect
 from django.urls import reverse_lazy, reverse
-from django.views import generic
+from django.views import generic, View
 from django.contrib.auth.mixins import LoginRequiredMixin
 
 from gym_app.models import Exercise, ExerciseCategory, ExerciseLog, TrainingSession, TrainingExercise, ExerciseSet
@@ -89,7 +90,22 @@ class ExerciseLogDetailView(LoginRequiredMixin, generic.DetailView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+
+        training_exercise = get_object_or_404(
+            TrainingExercise,
+            training=self.object.training_session.training,
+            exercise=self.object.exercise
+        )
+
+        completed_sets = self.object.exercise_sets.filter(
+            completed=True
+        ).count()
+
         context["set_form"] = ExerciseSetForm()
+        context["completed_sets"] = completed_sets
+        context["target_sets"] = training_exercise.target_sets
+        context["can_add_set"] = completed_sets < training_exercise.target_sets
+
         return context
 
 
@@ -97,6 +113,13 @@ class ExerciseSetCreateView(LoginRequiredMixin, generic.CreateView):
     model = ExerciseSet
     form_class = ExerciseSetForm
     template_name = "gym_app/exercises/exercise_set_form.html"
+
+    def get_training_exercise(self):
+        return get_object_or_404(
+            TrainingExercise,
+            training=self.exercise_log.training_session.training,
+            exercise=self.exercise_log.exercise
+        )
 
     def dispatch(self, request, *args, **kwargs):
         self.exercise_log = get_object_or_404(
@@ -107,6 +130,19 @@ class ExerciseSetCreateView(LoginRequiredMixin, generic.CreateView):
         return super().dispatch(request, *args, **kwargs)
 
     def form_valid(self, form):
+        training_exercise = self.get_training_exercise()
+
+        completed_sets = self.exercise_log.exercise_sets.filter(
+            completed=True
+        ).count()
+
+        if completed_sets >= training_exercise.target_sets:
+            return redirect(
+                "gym-app:training-session-exercise-log-detail",
+                pk=self.exercise_log.pk
+            )
+
+
         form.instance.exercise_log = self.exercise_log
         form.instance.completed = True
 

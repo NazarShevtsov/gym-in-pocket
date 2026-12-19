@@ -30,6 +30,7 @@
   {% endwith %}
 
   <h2>Exercise Sets</h2>
+  <p>Sets completed: {{ completed_sets }} / {{ target_sets }}</p>
 
   {% for exercise_set in exerciselog.exercise_sets.all %}
       <div class="card mb-3 p-3">
@@ -42,18 +43,15 @@
       <p>You haven't added any sets yet.</p>
   {% endfor %}
 
-  <h3>Add set</h3>
-
-  <form method="post"
-        action="{% url 'gym-app:exercise-set-create' exercise_log_pk=exerciselog.pk %}">
-
+  {% if can_add_set %}
+    <h3>Add set</h3>
+    <form method="post" action="{% url "gym-app:exercise-set-create" exercise_log_pk=exerciselog.pk%}">
       {% csrf_token %}
-
       {{ set_form|crispy }}
-
-      <button type="submit" class="btn btn-primary">
-          Add Set
-      </button>
-  </form>
+      <button type="submit">Add Set</button>
+    </form>
+  {% else %}
+      <p>All target sets completed!</p>
+  {% endif %}
 
 {% endblock %}
