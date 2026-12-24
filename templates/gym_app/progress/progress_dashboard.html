@@ -14,7 +14,9 @@
   <p>Total volume {{ total_volume|floatformat:2 }} kg</p>
 
   <div class="container">
-    <canvas id="myCharts"></canvas>
+    <canvas id="completed-training"></canvas>
+    <canvas id="volume-weeks"></canvas>
     {{ avg_month_training|json_script:"avg-month-training" }}
+    {{ volume_per_week|json_script:"volume-per-week" }}
   </div>
 {% endblock %}

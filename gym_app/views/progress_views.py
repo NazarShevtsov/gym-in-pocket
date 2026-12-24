@@ -1,6 +1,6 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Sum, Count, F
-from django.db.models.functions import TruncMonth
+from django.db.models.functions import TruncMonth, TruncWeek
 from django.views import generic
 
 from gym_app.models import ExerciseLog, TrainingSession, ExerciseSet
@@ -54,5 +54,20 @@ class ProgressDashboardView(LoginRequiredMixin, generic.TemplateView):
             .order_by("month")
         )
 
+        volume_per_week = (
+            completed_sets
+            .annotate(week=TruncWeek("exercise_log__training_session__started_at"))
+            .values("week")
+            .annotate(total_volume=Sum(F("weight") * F("rep")))
+            .order_by("week")
+        )
+
+        context["volume_per_week"] = [
+            {
+                "week": f"Tydzień {index}",
+                "total_volume": item["total_volume"]
+            }
+            for index, item in enumerate(volume_per_week, start=1)
+        ]
 
         return context
