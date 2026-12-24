@@ -1,4 +1,10 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block extra_head %}
+	<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js"></script>
+  <script src="{% static "js/progress-charts.js" %}" defer></script>
+{% endblock %}
 
 {% block content %}
 	<h1>Progress Dashboard</h1>
@@ -7,5 +13,8 @@
   <p>Total sets {{ total_sets }}</p>
   <p>Total volume {{ total_volume|floatformat:2 }} kg</p>
 
-
+  <div class="container">
+    <canvas id="myCharts"></canvas>
+    {{ avg_month_training|json_script:"avg-month-training" }}
+  </div>
 {% endblock %}

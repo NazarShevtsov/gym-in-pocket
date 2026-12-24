@@ -1,6 +1,6 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.db.models import F
-from django.db.models.aggregates import Sum
+from django.db.models import Sum, Count, F
+from django.db.models.functions import TruncMonth
 from django.views import generic
 
 from gym_app.models import ExerciseLog, TrainingSession, ExerciseSet
@@ -43,6 +43,16 @@ class ProgressDashboardView(LoginRequiredMixin, generic.TemplateView):
 
         context["completed_sets"] = completed_sets
         context["total_sets"] = completed_sets.count()
+
+        context["avg_month_training"] = list(completed_sessions
+            .annotate(
+                month=TruncMonth("started_at"))
+            .values("month")
+            .annotate(
+                total=Count("id")
+            )
+            .order_by("month")
+        )
 
 
         return context
