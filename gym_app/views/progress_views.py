@@ -1,6 +1,8 @@
+from decimal import Decimal
+
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.db.models import Sum, Count, F
-from django.db.models.functions import TruncMonth, TruncWeek
+from django.db.models import Sum, Count, F, Q
+from django.db.models.functions import TruncMonth, TruncWeek, Coalesce
 from django.views import generic
 
 from gym_app.models import ExerciseLog, TrainingSession, ExerciseSet
@@ -69,5 +71,25 @@ class ProgressDashboardView(LoginRequiredMixin, generic.TemplateView):
             }
             for index, item in enumerate(volume_per_week, start=1)
         ]
+
+        last_trainings = (
+            completed_sessions
+            .annotate(
+                training_name=F("training__name"),
+                date=F("finished_at"),
+                total_volume=Coalesce(
+                    Sum(
+                        F("exercise_logs__exercise_sets__weight")
+                        * F("exercise_logs__exercise_sets__rep"),
+                        filter=Q(exercise_logs__exercise_sets__completed=True)
+                    ),
+                    Decimal("0.00")
+                )
+            )
+            .select_related("training")
+            .order_by("-finished_at")[:5]
+        )
+
+        context["last_trainings"] = last_trainings
 
         return context

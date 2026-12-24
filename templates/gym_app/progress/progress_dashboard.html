@@ -13,6 +13,27 @@
   <p>Total sets {{ total_sets }}</p>
   <p>Total volume {{ total_volume|floatformat:2 }} kg</p>
 
+  <table>
+    <tr>
+      <th>Date</th>
+      <th>Training</th>
+      <th>Total Volume</th>
+    </tr>
+
+    {% for training in last_trainings %}
+        <tr>
+          <td>{{ training.finished_at|date:"d.m.Y" }}</td>
+          <td>{{ training.training.name }}</td>
+          <td>{{ training.total_volume|floatformat:2 }}</td>
+        </tr>
+    {% empty %}
+      <tr>
+        <td colspan="3">No completed trainings</td>
+      </tr>
+    {% endfor %}
+
+  </table>
+
   <div class="container">
     <canvas id="completed-training"></canvas>
     <canvas id="volume-weeks"></canvas>
