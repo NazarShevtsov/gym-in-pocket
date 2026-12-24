@@ -6,7 +6,8 @@ from django.utils import timezone
 from django.views import generic, View
 from django.contrib.auth.mixins import LoginRequiredMixin
 
-from gym_app.models import Exercise, ExerciseCategory, ExerciseLog, TrainingSession, TrainingExercise, ExerciseSet
+from gym_app.models import Exercise, ExerciseCategory, ExerciseLog, TrainingSession, TrainingExercise, ExerciseSet, \
+    TrainingSchedule
 from gym_app.forms import ExerciseForm, ExerciseLogForm, ExerciseSetForm
 
 
@@ -222,7 +223,7 @@ class ExerciseLogCompletedView(LoginRequiredMixin, View):
             )
 
             if training_session.schedule:
-                training_session.schedule.status = TrainingSession.Status.COMPLETED
+                training_session.schedule.status = TrainingSchedule.Status.COMPLETED
                 training_session.schedule.save(update_fields=["status"])
 
         return redirect(
