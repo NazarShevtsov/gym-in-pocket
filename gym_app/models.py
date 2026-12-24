@@ -171,6 +171,9 @@ class TrainingSession(models.Model):
         blank=True
     )
 
+    def __str__(self) -> str:
+        return f"{self.schedule}"
+
 
 class ExerciseLog(models.Model):
     class Status(models.TextChoices):
@@ -203,6 +206,9 @@ class ExerciseLog(models.Model):
                 name="unique_exercise_order_per_session"
             )
         ]
+
+    def __str__(self) -> str:
+        return self.exercise.name
 
 
 class ExerciseSet(models.Model):

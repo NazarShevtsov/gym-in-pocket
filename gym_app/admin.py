@@ -24,6 +24,7 @@ class ExerciseLogAdmin(admin.ModelAdmin):
 @admin.register(ExerciseSet)
 class ExerciseSetAdmin(admin.ModelAdmin):
     list_display = ("set_number", "weight", "rep",)
+    list_filter = ("exercise_log",)
 
 
 @admin.register(TrainingPlan)
