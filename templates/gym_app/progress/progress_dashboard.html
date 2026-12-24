@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+	<h1>Progress Dashboard</h1>
+  <p>Total workouts {{ total_workouts }}</p>
+  <p>Total exercises {{ total_exercises }}</p>
+  <p>Total sets {{ total_sets }}</p>
+  <p>Total volume {{ total_volume|floatformat:2 }} kg</p>
+
+
+{% endblock %}
