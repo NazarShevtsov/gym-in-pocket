@@ -1,7 +1,58 @@
 {% extends "base.html" %}
 
+{% block body_class %}page-home{% endblock %}
+
 {% block content %}
-	<h1>Index of our app</h1>
+  <section class="page-hero d-flex align-items-center">
+    <div class="container py-5">
+        <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-lg-7 hero-copy">
+                <p class="hero-kicker text-uppercase mb-2">Twoja apka do zarządzania treningami</p>
+                <h1 class="display-4 fw-bold mb-3">GYM IN POCKET<br>Twój progres zawsze z tobą</h1>
+                <p class="lead mb-4" style="max-width: 38rem;">
+                    Platforma fitness umożliwiająca zarządzanie profilami użytkowników, planami treningowymi, postępami treningowymi oraz historią aktywności. Oferuje funkcjonalności dostosowane do potrzeb administratorów i użytkowników siłowni.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a class="btn btn-accent btn-lg" href="{% url "login" %}">Login</a>
+                    <a class="btn btn-outline-light btn-lg" href="{% url "user:create-user" %}">Zarejestruj się</a>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="row g-3">
+                    <div class="col-sm-4 col-lg-12 col-xl-4">
+                        <div class="stat-card p-4 h-100">
+                            <div class="stat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div class="stat-label">Admin</div>
+                            <p class="mb-0 mt-2">Użytkownicy, plany treningowe, ćwiczenia</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 col-lg-12 col-xl-4">
+                        <div class="stat-card p-4 h-100">
+                            <div class="stat-icon"><i class="fa-solid fa-dumbbell"></i></div>
+                            <div class="stat-label">Użytkownik</div>
+                            <p class="mb-0 mt-2">Planuj treningi, śledź postępy</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	<!--<h1>Index of our app</h1>
 
   <ul class="header-nav">
     {% if user.is_authenticated %}
@@ -16,6 +67,6 @@
       <li><a href="{% url "login" %}">Login</a></li>
       <li><a href="{% url "user:create-user" %}">Register</a></li>
     {% endif %}
-  </ul>
+  </ul>-->
 
 {% endblock %}
