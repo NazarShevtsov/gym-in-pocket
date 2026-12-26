@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load crispy_forms_filters %}
 {% load static %}
 
 {% block extra_head %}
@@ -12,6 +13,25 @@
   <p>Total exercises {{ total_exercises }}</p>
   <p>Total sets {{ total_sets }}</p>
   <p>Total volume {{ total_volume|floatformat:2 }} kg</p>
+
+  <h3>Wyszukaj progres wybranego ćwiczenia</h3>
+  <form method="get">
+    {% csrf_token %}
+    {{ search_form|crispy }}
+    <input type="submit" value="🔍︎">
+  </form>
+
+  {% if search_performed %}
+  	{% for exercise in exercises %}
+      <p>
+        {{ exercise.name }}
+        <a href="{% url "gym-app:progress-exercise" pk=exercise.id%}">Zobacz</a>
+      </p>
+    {% empty %}
+      <p>Brak postępów dla tego ćwiczenia</p>
+    {% endfor %}
+  {% endif %}
+
 
   <table>
     <tr>

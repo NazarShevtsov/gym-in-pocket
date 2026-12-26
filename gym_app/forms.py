@@ -62,3 +62,7 @@ class ExerciseSetForm(forms.ModelForm):
     class Meta:
         model = ExerciseSet
         fields = ("weight", "rep",)
+
+
+class ExerciseNameSearchForm(forms.Form):
+    name = forms.CharField(max_length=255, required=False)

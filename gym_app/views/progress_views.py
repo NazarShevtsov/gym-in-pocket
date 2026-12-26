@@ -5,7 +5,8 @@ from django.db.models import Sum, Count, F, Q
 from django.db.models.functions import TruncMonth, TruncWeek, Coalesce
 from django.views import generic
 
-from gym_app.models import ExerciseLog, TrainingSession, ExerciseSet
+from gym_app.forms import ExerciseNameSearchForm
+from gym_app.models import ExerciseLog, TrainingSession, ExerciseSet, Exercise
 
 
 class ProgressDashboardView(LoginRequiredMixin, generic.TemplateView):
@@ -40,7 +41,7 @@ class ProgressDashboardView(LoginRequiredMixin, generic.TemplateView):
             )
         )["total_volume"]
         context["total_volume_per_set"] = completed_sets.annotate(
-            volume_per_set=F("weight") + F("rep")
+            volume_per_set=F("weight") * F("rep")
         )
 
         context["completed_sets"] = completed_sets
@@ -92,4 +93,26 @@ class ProgressDashboardView(LoginRequiredMixin, generic.TemplateView):
 
         context["last_trainings"] = last_trainings
 
+        form = ExerciseNameSearchForm(self.request.GET or None)
+
+        exercises = ExerciseLog.objects.none()
+        search_performed = False
+
+        if form.is_valid() and form.cleaned_data["name"]:
+            search_performed = True
+            exercises = Exercise.objects.filter(
+                exercise_logs__training_session__user=self.request.user,
+                exercise_logs__training_session__status=TrainingSession.Status.COMPLETED,
+                exercise_logs__status=ExerciseLog.Status.COMPLETED,
+                name__icontains=form.cleaned_data["name"]
+            ).distinct()
+
+        context["search_form"] = form
+        context["exercises"] = exercises
+        context["search_performed"] = search_performed
+
         return context
+
+
+class ExerciseProgressView(LoginRequiredMixin, generic.DetailView):
+    model = Exercise
