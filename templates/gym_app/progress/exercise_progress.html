@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_head %}
+	<script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js"></script>
+  <script src="{% static "js/exercise_progress_charts.js" %}" defer></script>
+{% endblock %}
+
+{% block content %}
+	<h1>Twoje postępy w {{ exercise.name }}</h1>
+  <p>Ilość wykonanych serii: {{ total_sets }}</p>
+  <p>Łączny podniesiony ciężar: {{ exercise_stats.total_volume|floatformat:2 }} kg</p>
+  <p>Maksymalny podniesiony ciężar: {{ exercise_stats.max_weight }} kg</p>
+  <p>Maksymalna ilość powtórzeń na serię: {{ exercise_stats.max_reps }}</p>
+
+  <div class="container">
+    <canvas id="max-weight-chart"></canvas>
+    {{ max_weight_per_session|json_script:"max-weight" }}
+  </div>
+{% endblock %}

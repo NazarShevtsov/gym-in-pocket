@@ -2,6 +2,7 @@ from decimal import Decimal
 
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Sum, Count, F, Q
+from django.db.models.aggregates import Max
 from django.db.models.functions import TruncMonth, TruncWeek, Coalesce
 from django.views import generic
 
@@ -116,3 +117,52 @@ class ProgressDashboardView(LoginRequiredMixin, generic.TemplateView):
 
 class ExerciseProgressView(LoginRequiredMixin, generic.DetailView):
     model = Exercise
+    template_name = "gym_app/progress/exercise_progress.html"
+    context_object_name = "exercise"
+
+    def get_queryset(self):
+        return Exercise.objects.filter(
+            exercise_logs__training_session__user=self.request.user
+        ).distinct()
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        completed_sets = ExerciseSet.objects.filter(
+            exercise_log__training_session__user=self.request.user,
+            exercise_log__status=ExerciseLog.Status.COMPLETED,
+            exercise_log__exercise=self.object,
+            exercise_log__training_session__status=TrainingSession.Status.COMPLETED,
+            completed=True
+        )
+
+        context["completed_sets"] = completed_sets
+        context["total_sets"] = completed_sets.count()
+
+        context["exercise_stats"] = completed_sets.aggregate(
+            total_volume=Sum(F("weight") * F("rep")),
+            max_weight=Max("weight"),
+            max_reps=Max("rep")
+        )
+
+        max_weight_per_session = (
+            completed_sets
+            .values(
+                "exercise_log__training_session",
+                "exercise_log__training_session__finished_at"
+            )
+            .annotate(
+                max_weight=Max("weight")
+            )
+            .order_by("exercise_log__training_session__finished_at")
+        )
+
+        context["max_weight_per_session"] = [
+            {
+                "date": item["exercise_log__training_session__finished_at"].isoformat(),
+                "max_weight": item["max_weight"]
+            }
+            for item in max_weight_per_session
+        ]
+
+        return context
