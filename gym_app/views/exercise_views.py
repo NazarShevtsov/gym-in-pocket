@@ -107,6 +107,7 @@ class ExerciseLogDetailView(LoginRequiredMixin, generic.DetailView):
         context["completed_sets"] = completed_sets
         context["target_sets"] = training_exercise.target_sets
         context["can_add_set"] = completed_sets < training_exercise.target_sets
+        context["rest_seconds"] = training_exercise.rest_seconds
 
         return context
 

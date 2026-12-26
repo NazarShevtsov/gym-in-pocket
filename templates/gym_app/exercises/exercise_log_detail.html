@@ -44,12 +44,27 @@
   {% endfor %}
 
   {% if can_add_set %}
-    <h3>Add set</h3>
-    <form method="post" action="{% url "gym-app:exercise-set-create" exercise_log_pk=exerciselog.pk%}">
-      {% csrf_token %}
-      {{ set_form|crispy }}
-      <button type="submit">Add Set</button>
-    </form>
+    <div id="rest-timer">
+      <h3>
+        Czas odpoczynku został:
+        <span id="timer_display">
+          {{ rest_seconds }}
+        </span> s
+      </h3>
+    </div>
+    <div id="add-set-container">
+      <h3>Add set</h3>
+      <form
+          id="add-set-form"
+          data-rest-seconds="{{ rest_seconds }}"
+          method="post"
+          action="{% url "gym-app:exercise-set-create" exercise_log_pk=exerciselog.pk%}">
+        {% csrf_token %}
+        {{ set_form|crispy }}
+        <button type="submit">Add Set</button>
+      </form>
+    </div>
+
   {% endif %}
   {% if not can_add_set %}
     <p>All target sets completed!</p>
@@ -62,5 +77,7 @@
         </button>
     </form>
   {% endif %}
+
+  <script src="{% static "js/rest_timer.js" %}"></script>
 
 {% endblock %}
