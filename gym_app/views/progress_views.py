@@ -165,4 +165,15 @@ class ExerciseProgressView(LoginRequiredMixin, generic.DetailView):
             for item in max_weight_per_session
         ]
 
+        context["last_trainings"] = (
+            TrainingSession.objects.filter(
+                user=self.request.user,
+                status=TrainingSession.Status.COMPLETED,
+                exercise_logs__exercise=self.object,
+                exercise_logs__status=ExerciseLog.Status.COMPLETED
+            )
+            .distinct()
+            .order_by("-finished_at")[:5]
+        )
+
         return context

@@ -17,4 +17,24 @@
     <canvas id="max-weight-chart"></canvas>
     {{ max_weight_per_session|json_script:"max-weight" }}
   </div>
+
+  <h3>Ostanie treningi tego ćwiczenia</h3>
+  <table>
+    <tr>
+      <th>Date</th>
+      <th>Training</th>
+    </tr>
+
+    {% for session in last_trainings %}
+        <tr>
+          <td>{{ session.finished_at|date:"d.m.Y" }}</td>
+          <td>{{ session.training.name }}</td>
+        </tr>
+    {% empty %}
+      <tr>
+        <td colspan="2">Brak danych</td>
+      </tr>
+    {% endfor %}
+
+  </table>
 {% endblock %}
