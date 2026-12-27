@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load crispy_forms_filters %}
+{% load i18n %}
+
+{% block content %}
+	<h1>Witaj, {{ user.first_name }}!</h1>
+  <p>Dzisiaj: {{ current_date|date:"l, d E Y" }}</p>
+
+  <div>
+    <h3>Najbliższy trening</h3>
+
+    {% for training in training_soon%}
+    	<p>
+        {% if training.schedule_date == current_date %}
+        	Dzisiaj ćwiczymy:
+        {% else %}
+          Nazwa:
+        {% endif %}
+        {{ training.training.name }}
+      </p>
+      <p>Ilość ćwiczeń: {{ number_of_exercises }}</p>
+      <p>Status: {{ training.status }}</p>
+      {% if training.schedule_date == current_date %}
+        <form method="post" action="{% url "gym-app:training-session-create" schedule_pk=training.pk%}">
+          {% csrf_token %}
+          <input type="submit" value="Rozpocznij trening" class="btn btn-primary">
+        </form>
+      {% endif %}
+    {% empty %}
+      <p>Brak zaplanowanych treningów na dzisiaj!</p>
+    {% endfor %}
+
+  </div>
+
+  <div>
+    <h3>Statystyki</h3>
+    <p>Łączna ilość treningów wykonana: {{ total_workouts }}</p>
+    <p>Liczba treningów w tym miesiącu: {{ completed_trainings }}</p>
+
+    <h4>Ostatni trening</h4>
+    {% if last_training %}
+      <p>Trening: {{ last_training.training.name }}</p>
+      <p>Data: {{ last_training.finished_at|date:"d-m-Y" }}</p>
+      <p>Status: {{ last_training.status }}</p>
+    {% else %}
+      <p>Brak informacji o ostatnich treningach</p>
+    {% endif %}
+
+  </div>
+
+
+{% endblock %}

@@ -56,8 +56,11 @@ urlpatterns = [
     path("training-session/exercise-log/<int:pk>/detail", views.ExerciseLogDetailView.as_view(), name="training-session-exercise-log-detail"),
 
     #Progress endpoints
-    path("dashboard-dashboard", views.ProgressDashboardView.as_view(), name="dashboard-dashboard"),
-    path("dashboard-dashboard/exercise/<int:pk>/detail/", views.ExerciseProgressView.as_view(), name="dashboard-exercise")
+    path("dashboard/progress", views.ProgressDashboardView.as_view(), name="dashboard-dashboard"),
+    path("dashboard/exercise-progress/exercise/<int:pk>/detail/", views.ExerciseProgressView.as_view(), name="dashboard-exercise"),
+
+    #Users dashboard endpoints
+    path("dashboard/", views.UserDashboardView.as_view(), name="dashboard-user"),
 ]
 
 app_name = "gym_app"
