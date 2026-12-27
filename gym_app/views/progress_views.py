@@ -11,7 +11,7 @@ from gym_app.models import ExerciseLog, TrainingSession, ExerciseSet, Exercise
 
 
 class ProgressDashboardView(LoginRequiredMixin, generic.TemplateView):
-    template_name = "gym_app/progress/progress_dashboard.html"
+    template_name = "gym_app/dashboard/progress_dashboard.html"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -117,7 +117,7 @@ class ProgressDashboardView(LoginRequiredMixin, generic.TemplateView):
 
 class ExerciseProgressView(LoginRequiredMixin, generic.DetailView):
     model = Exercise
-    template_name = "gym_app/progress/exercise_progress.html"
+    template_name = "gym_app/dashboard/exercise_progress_dashboard.html"
     context_object_name = "exercise"
 
     def get_queryset(self):

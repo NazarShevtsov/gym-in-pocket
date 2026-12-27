@@ -38,7 +38,7 @@ class Migration(migrations.Migration):
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('schedule_date', models.DateField()),
-                ('status', models.CharField(choices=[('completed', 'Completed'), ('skipped', 'Skipped'), ('in_progress', 'In progress'), ('planned', 'Planned')], default='planned', max_length=50)),
+                ('status', models.CharField(choices=[('completed', 'Completed'), ('skipped', 'Skipped'), ('in_progress', 'In dashboard'), ('planned', 'Planned')], default='planned', max_length=50)),
                 ('created_at', models.DateTimeField(auto_now_add=True)),
             ],
         ),
@@ -99,7 +99,7 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='trainingsession',
             name='status',
-            field=models.CharField(choices=[('completed', 'Completed'), ('in_progress', 'In progress'), ('cancelled', 'Cancelled')], default='in_progress', max_length=50),
+            field=models.CharField(choices=[('completed', 'Completed'), ('in_progress', 'In dashboard'), ('cancelled', 'Cancelled')], default='in_progress', max_length=50),
         ),
         migrations.AlterField(
             model_name='trainingsession',

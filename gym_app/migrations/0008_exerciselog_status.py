@@ -13,6 +13,6 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='exerciselog',
             name='status',
-            field=models.CharField(choices=[('in_progress', 'In progress'), ('completed', 'Completed'), ('skipped', 'Skipped')], default='in_progress', max_length=50),
+            field=models.CharField(choices=[('in_progress', 'In dashboard'), ('completed', 'Completed'), ('skipped', 'Skipped')], default='in_progress', max_length=50),
         ),
     ]
