@@ -5,6 +5,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views import generic
 
 from gym_app.models import TrainingSession, TrainingSchedule, TrainingExercise
+from user.models import User
 
 
 class UserDashboardView(LoginRequiredMixin, generic.TemplateView):
@@ -51,5 +52,19 @@ class UserDashboardView(LoginRequiredMixin, generic.TemplateView):
         context["number_of_exercises"] = number_of_exercises
         context["last_training"] = last_training
 
+        return context
 
+
+class AdminDashboardView(LoginRequiredMixin, generic.TemplateView):
+    template_name = "gym_app/dashboard/admin_dashboard.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        user = self.request.user
+
+        number_of_users = User.objects.count()
+
+        context["user"] = user
+        context["number_of_users"] = number_of_users
         return context

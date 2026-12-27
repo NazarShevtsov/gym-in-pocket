@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+  <h1>Panel administratora</h1>
+  <h2>Witaj, {{ user.first_name }}</h2>
+
+  <div>
+    <h3>Liczba użytkowników: {{ number_of_users }}</h3>
+    <div>
+      <a>Wyświetl listę użytkowników</a>
+    </div>
+  </div>
+{% endblock %}

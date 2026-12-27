@@ -61,6 +61,7 @@ urlpatterns = [
 
     #Users dashboard endpoints
     path("dashboard/", views.UserDashboardView.as_view(), name="dashboard-user"),
+    path("dashboard/admin/", views.AdminDashboardView.as_view(), name="dashboard-admin")
 ]
 
 app_name = "gym_app"

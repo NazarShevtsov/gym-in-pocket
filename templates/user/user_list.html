@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+	<h1>Lista użytkowników</h1>
+  {% for user in user_list %}
+    <div style="display: flex">
+      <p>{{ user.username }}</p>
+      {% if user.pk != request.user.pk %}
+        <form method="post" action="{% url "user:admin-password-reset" user.pk%}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-primary">
+            Reset hasła
+          </button>
+        </form>
+      {% endif %}
+    </div>
+    <ul>
+      <li>{{ user.first_name }} {{ user.last_name }}</li>
+      <li>Administrator: {{ user.is_staff|yesno:"Tak, Nie" }}</li>
+      <li>Email: {{ user.email }}</li>
+      <li>Ostania aktywność: {{ user.last_login }}</li>
+    </ul>
+  {% empty %}
+    <p>Brak użytkowników</p>
+  {% endfor %}
+
+{% endblock %}
